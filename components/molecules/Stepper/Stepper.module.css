@@ -1,0 +1,20 @@
+.root { list-style: none; display: flex; gap: 6px; }
+.seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-line-strong);
+  overflow: hidden;
+  position: relative;
+}
+.seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 480ms var(--ease-out);
+}
+.done::after { background: var(--color-gold); transform: scaleX(1); }
+.current::after { background: var(--color-ink); transform: scaleX(1); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

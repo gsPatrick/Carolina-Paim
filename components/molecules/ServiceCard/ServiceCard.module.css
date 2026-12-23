@@ -1,0 +1,60 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 88px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--speed) var(--ease-out), background-color var(--speed) var(--ease-out),
+    transform var(--speed) var(--ease-out);
+  animation: rise 480ms var(--ease-out) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.card:active { transform: scale(0.985); }
+.selected { border-color: var(--color-ink); background: var(--color-selected); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-card); }
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--color-sand);
+  color: var(--color-gold-deep);
+}
+.selected .icon { background: var(--color-ink); color: var(--color-gold); }
+
+.body { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.name { font-size: clamp(1.0625rem, 4.6vw, 1.1875rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.note { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.35; }
+
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: clamp(1.0625rem, 4.6vw, 1.1875rem);
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.price small { font-size: var(--text-xs); font-weight: 600; color: var(--color-muted); letter-spacing: 0; }
+
+.radio {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 2px solid var(--color-line-strong);
+}
+.selected .radio { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream); }

@@ -1,0 +1,3 @@
+.root { display: inline-flex; gap: 2px; }
+.on { color: var(--color-gold); fill: var(--color-gold); }
+.off { color: var(--color-line-strong); }

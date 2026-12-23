@@ -1,0 +1,73 @@
+/* Partes comuns das telas de etapa */
+.stage { animation: enter 420ms var(--ease-out) both; }
+.stage[data-dir="back"] { animation-name: enterBack; }
+@keyframes enter { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes enterBack { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+
+.intro { margin-bottom: clamp(14px, 2.5svh, 22px); }
+.title {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  outline: none;
+}
+.sub { margin-top: 8px; color: var(--color-muted); font-size: var(--text-md); max-width: 42ch; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 14px;
+  padding: 0 6px 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+.chip span {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-gold-deep);
+  font-size: var(--text-xs);
+}
+.chip::first-letter { text-transform: uppercase; }
+
+.block { margin-bottom: 16px; }
+
+.empty {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-line-strong);
+  font-size: var(--text-md);
+}
+
+.card {
+  padding: 4px 18px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+.section { margin: 28px 0 14px; font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.015em; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-sand);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+.note svg { flex-shrink: 0; color: var(--color-gold-deep); margin-top: 1px; }

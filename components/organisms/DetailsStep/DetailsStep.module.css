@@ -1,0 +1,11 @@
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0 16px;
+  border-top: 1.5px solid var(--color-line-strong);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+.total b { font-size: var(--text-lg); font-weight: 800; }

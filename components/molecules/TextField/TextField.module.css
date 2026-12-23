@@ -1,0 +1,24 @@
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: var(--text-md); font-weight: 800; color: var(--color-ink); }
+.opt { margin-left: 6px; font-weight: 600; color: var(--color-muted); }
+.hint { font-size: var(--text-sm); color: var(--color-muted); margin-top: -2px; }
+
+/* 17px no mínimo: o iPhone não dá zoom ao tocar no campo */
+.input {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-line-strong);
+  background: #fff;
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: border-color var(--speed) var(--ease-out), box-shadow var(--speed) var(--ease-out);
+}
+.input::placeholder { color: #b3a395; font-weight: 500; }
+.input:focus { outline: none; border-color: var(--color-ink); box-shadow: var(--ring-focus); }
+.multi { resize: vertical; line-height: 1.45; }
+.bad { border-color: var(--color-danger); }
+.error { font-size: var(--text-sm); font-weight: 700; color: var(--color-danger); }

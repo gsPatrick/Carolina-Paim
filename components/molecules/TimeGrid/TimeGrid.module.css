@@ -1,0 +1,70 @@
+.root { display: flex; flex-direction: column; gap: 24px; }
+.title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.title span { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); letter-spacing: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 600px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 60px;
+  padding: 6px 4px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--speed) var(--ease-out), transform var(--speed) var(--ease-out);
+}
+.time { font-size: var(--text-lg); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.why { font-size: 0.75rem; font-weight: 700; line-height: 1.2; }
+
+/* livre */
+.free { background: var(--color-surface); border: 1.5px solid var(--color-line-strong); box-shadow: var(--shadow-card); }
+.free:active { transform: scale(0.95); }
+@media (hover: hover) { .free:hover { border-color: var(--color-ink); } }
+.sel { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream); }
+
+/* indisponíveis: sem fundo, borda tracejada, horário riscado */
+.busy,
+.break,
+.past,
+.soon,
+.nofit { border: 1.5px dashed var(--color-line-strong); color: #a8978a; cursor: not-allowed; }
+.busy .time,
+.break .time,
+.past .time,
+.soon .time,
+.nofit .time { font-weight: 600; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.past { opacity: 0.6; }
+
+/* atendendo agora: o ocupado mais recente, em destaque dourado */
+.now {
+  background: var(--color-sand);
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-gold-deep);
+  cursor: not-allowed;
+}
+.now .time { text-decoration: none; }
+.live {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .live { animation: none !important; } }

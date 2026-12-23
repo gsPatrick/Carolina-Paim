@@ -1,0 +1,109 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(60% 45% at 50% 42%, rgba(184, 137, 62, 0.16), transparent 70%),
+    var(--color-cream);
+  cursor: pointer;
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.splash[data-phase="out"] { opacity: 0; transform: scale(1.03); pointer-events: none; }
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(88vw, 560px);
+  opacity: 0;
+}
+.splash:not([data-phase="wait"]) .inner { opacity: 1; }
+
+/* ---------- unha ---------- */
+.nailWrap { position: relative; width: clamp(54px, 15vw, 72px); margin-bottom: clamp(10px, 2.5svh, 18px); }
+.nail { display: block; width: 100%; overflow: visible; }
+.finger { fill: #efd9c4; }
+.bed { fill: #f8ebe0; stroke: #d9bfa5; stroke-width: 1.2; }
+.polish { transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(100%); }
+.glint { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; opacity: 0; }
+
+[data-phase="play"] .nailWrap, [data-phase="out"] .nailWrap { animation: pop 700ms var(--ease-out) both; }
+[data-phase="play"] .polish, [data-phase="out"] .polish { animation: paint 900ms cubic-bezier(0.55, 0, 0.25, 1) 350ms both; }
+[data-phase="play"] .glint, [data-phase="out"] .glint { animation: glint 700ms ease-out 1150ms both; }
+
+/* ---------- nome ---------- */
+.logo { position: relative; display: block; width: 100%; }
+.logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fill { position: absolute; inset: 0; }
+
+.name {
+  font-family: var(--font-logo), "Pinyon Script", cursive;
+  font-size: 100px;
+}
+.paim { font-size: 68px; }
+
+.ink .name { fill: none; stroke: var(--color-gold-deep); stroke-width: 1.1; stroke-dasharray: 520; stroke-dashoffset: 520; }
+.fill .name { fill: var(--color-ink); }
+.fill .paim { fill: var(--color-gold-deep); }
+
+.ink, .fill { clip-path: inset(-20% 100% -20% 0); }
+[data-phase="play"] .ink, [data-phase="out"] .ink { animation: wipe 1700ms cubic-bezier(0.45, 0.05, 0.35, 1) 500ms both; }
+[data-phase="play"] .ink .name, [data-phase="out"] .ink .name { animation: draw 1900ms ease-out 500ms both; }
+[data-phase="play"] .fill, [data-phase="out"] .fill { animation: wipe 1700ms cubic-bezier(0.45, 0.05, 0.35, 1) 900ms both; }
+
+/* ---------- pincel ---------- */
+.brushWrap { position: relative; width: 62%; margin-top: clamp(2px, 1svh, 8px); }
+.brush { display: block; width: 100%; height: clamp(12px, 3vw, 18px); overflow: visible; }
+.brush path {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  vector-effect: non-scaling-stroke;
+}
+[data-phase="play"] .brush path, [data-phase="out"] .brush path { animation: stroke 650ms cubic-bezier(0.6, 0, 0.3, 1) 2250ms both; }
+
+/* ---------- frase ---------- */
+.tagline {
+  margin-top: clamp(12px, 2.5svh, 20px);
+  max-width: 26ch;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(0.9375rem, 3.8vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-muted);
+  opacity: 0;
+}
+[data-phase="play"] .tagline, [data-phase="out"] .tagline { animation: rise 600ms var(--ease-out) 2600ms both; }
+
+/* ---------- brilhos ---------- */
+.star { position: absolute; width: 16px; height: 16px; fill: var(--color-gold); opacity: 0; transform: scale(0); }
+.s1 { top: -6px; right: -14px; }
+.s2 { top: 34%; left: -16px; width: 11px; height: 11px; }
+.s3 { right: -10px; top: -10px; }
+[data-phase="play"] .s1, [data-phase="out"] .s1 { animation: twinkle 900ms ease-out 1250ms both; }
+[data-phase="play"] .s2, [data-phase="out"] .s2 { animation: twinkle 900ms ease-out 1450ms both; }
+[data-phase="play"] .s3, [data-phase="out"] .s3 { animation: twinkle 900ms ease-out 2750ms both; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes paint { to { transform: translateY(0); } }
+@keyframes glint { 0% { opacity: 0; } 50% { opacity: 0.95; } 100% { opacity: 0.6; } }
+@keyframes wipe { to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes stroke { to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes twinkle {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+  100% { opacity: 0.85; transform: scale(0.9) rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+}

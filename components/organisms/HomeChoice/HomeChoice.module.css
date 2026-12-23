@@ -1,0 +1,99 @@
+/*
+ * Tela inicial 50/50.
+ * Celular/tablet em pé: dois cartões empilhados, cada um com metade da altura.
+ * Computador/tablet deitado: lado a lado.
+ * 100svh = altura "pequena" da tela, não pula quando a barra do navegador some.
+ */
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(16px, 4vw, 28px)) max(var(--gutter), env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 4vw, 28px)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* com altura suficiente, a página fica exatamente do tamanho da tela e os cartões dividem o espaço */
+@media (min-height: 560px) {
+  .page { height: 100svh; }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  padding: 0 0 clamp(12px, 2.4svh, 28px);
+}
+
+/* frase menor que o logo e em duas linhas curtas: o nome manda na hierarquia */
+.tagline {
+  font-size: clamp(0.8125rem, min(3.6vw, 1.9svh), 0.9375rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--color-muted);
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+/* telas baixas (celular pequeno, tablet deitado): a frase sai para os cartões caberem */
+@media (max-height: 680px) {
+  .tagline { display: none; }
+  .header > h1 { font-size: clamp(2.5rem, 7.4svh, 3.5rem); }
+  .header { padding-bottom: 8px; }
+}
+
+.choices {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(10px, min(3vw, 1.8svh), 20px);
+  min-height: 0;
+}
+
+@media (min-width: 900px), (orientation: landscape) and (min-width: 640px) {
+  .choices { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- ilustrações ---- */
+.rings {
+  position: absolute;
+  right: -18%;
+  top: -22%;
+  width: min(78%, 360px);
+  aspect-ratio: 1;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+.rings .fill { fill: var(--color-gold); stroke: none; opacity: 0.5; }
+
+.feed {
+  position: absolute;
+  right: clamp(16px, 5vw, 32px);
+  top: clamp(16px, 5vw, 32px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(46%, 240px);
+  transform: rotate(-4deg);
+}
+/* cartão baixo: só uma fileira de fotos, para não encostar no título */
+@media (max-height: 820px) and (orientation: portrait) {
+  .feed { width: min(42%, 200px); }
+  .tile:nth-child(n + 4) { display: none; }
+}
+.tile {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(43, 27, 20, 0.08);
+}
+.tile svg { width: 60%; height: auto; }
+.tile:nth-child(even) { background: #fbf3e8; }

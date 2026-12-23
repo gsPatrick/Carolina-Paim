@@ -1,0 +1,25 @@
+/* Botão redondo de ícone: 44px de toque, fundo areia, sem borda nem sombra. */
+.btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-sand);
+  color: var(--color-ink);
+  transition: transform var(--speed) var(--ease-out), background-color var(--speed) var(--ease-out);
+}
+.btn:active { transform: scale(0.92); background: var(--color-line-strong); }
+@media (hover: hover) { .btn:hover { background: var(--color-line); } }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+.withLabel {
+  display: inline-flex;
+  gap: 4px;
+  width: auto;
+  padding: 0 16px 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}

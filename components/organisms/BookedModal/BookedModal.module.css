@@ -1,0 +1,72 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(43, 27, 20, 0.5);
+  animation: fade 260ms var(--ease-out) both;
+}
+.sheet {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px var(--gutter) calc(20px + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px 28px 0 0;
+  background: var(--color-cream);
+  text-align: center;
+  box-shadow: 0 -10px 40px rgba(43, 27, 20, 0.25);
+  animation: up 380ms var(--ease-out) both;
+}
+.overlay[data-closing] { animation: fadeOut 260ms ease-in both; }
+.overlay[data-closing] .sheet { animation: down 260ms ease-in both; }
+
+/* computador e tablet: cartão no meio da tela */
+@media (min-width: 640px) {
+  .overlay { align-items: center; padding: 24px; }
+  .sheet { border-radius: var(--radius-xl); padding: 32px 28px 24px; }
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: #24160f;
+  box-shadow: 0 0 0 7px var(--color-sand);
+  margin-bottom: 4px;
+}
+.title { font-size: clamp(1.375rem, 6vw, 1.625rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; outline: none; }
+
+.when {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.when b { font-size: var(--text-lg); font-weight: 800; }
+.when b::first-letter { text-transform: uppercase; }
+.when span { font-size: clamp(1.75rem, 8vw, 2.125rem); font-weight: 800; letter-spacing: -0.02em; color: var(--color-gold-deep); }
+.when small { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
+
+.text { font-size: var(--text-md); color: var(--color-muted); max-width: 32ch; }
+.actions { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 6px; }
+.actions .wa, .actions .wa:visited { color: #fff; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes down { to { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .sheet, .overlay[data-closing], .overlay[data-closing] .sheet { animation-duration: 1ms; }
+}

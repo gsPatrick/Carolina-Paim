@@ -1,0 +1,48 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 22px;
+}
+.sm { font-size: 18px; }
+.md { font-size: 22px; }
+.lg { font-size: 34px; }
+.xl { font-size: 44px; }
+
+.symbol {
+  display: block;
+  flex-shrink: 0;
+  width: 1.35em;
+  height: 1.35em;
+  overflow: visible;
+}
+.ring { fill: none; stroke: var(--bm-ring, #b8893e); stroke-width: 1.1; }
+.nail { fill: none; stroke: var(--bm-nail, #2b1b14); stroke-width: 1.1; }
+.polish { fill: var(--bm-polish, #b8893e); }
+
+.light { --bm-nail: #f6efe6; color: #f6efe6; }
+
+.text { display: flex; flex-direction: column; }
+.word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.word em { font-style: normal; color: var(--color-gold-deep); }
+.light .word em { color: var(--color-gold); }
+.tagline {
+  margin-top: 0.3em;
+  font-family: var(--font-body);
+  font-size: 0.42em;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.link { text-decoration: none; border-radius: 8px; }
+
+/* compact: em telas estreitas mostra só o símbolo */
+@media (max-width: 420px) {
+  .compact .text { display: none; }
+  .compact .symbol { width: 1.8em; height: 1.8em; }
+}

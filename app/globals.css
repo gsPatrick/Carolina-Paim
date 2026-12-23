@@ -1,0 +1,123 @@
+/* Carolina Paim — identidade "Café e champanhe" (opção A) */
+:root {
+  /* cores: 1 fundo + 1 superfície + 1 tinta + 1 acento + neutros */
+  --color-cream: #f6efe6;        /* fundo */
+  --color-surface: #fffaf4;      /* cartões */
+  --color-ink: #2b1b14;          /* café: texto e botões */
+  --color-ink-soft: #4a352a;
+  --color-muted: #6e5a4c;        /* texto secundário (5.8:1 no creme) */
+  --color-line: #e6d9c9;
+  --color-line-strong: #d6c4b0;
+  --color-gold: #b8893e;         /* champanhe: só detalhes, nunca texto pequeno */
+  --color-gold-deep: #8a6424;    /* dourado para texto (4.9:1 no creme) */
+  --color-sand: #f1e4d0;         /* fundo de ícones */
+  --color-selected: #f3e7d6;
+  --color-danger: #a33a2a;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-logo: var(--font-pinyon), "Snell Roundhand", cursive;
+
+  --text-xs: 0.8125rem;   /* 13 */
+  --text-sm: 0.9375rem;   /* 15 */
+  --text-md: 1.0625rem;   /* 17 — corpo */
+  --text-lg: 1.25rem;     /* 20 */
+  --text-title: clamp(1.625rem, 6vw, 2rem);
+  --text-hero: clamp(2.75rem, 12vw, 4.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --gutter: clamp(16px, 5vw, 32px);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(43, 27, 20, 0.05), 0 6px 18px -8px rgba(43, 27, 20, 0.14);
+  --shadow-float: 0 -1px 0 rgba(43, 27, 20, 0.06), 0 -12px 32px -16px rgba(43, 27, 20, 0.25);
+  --ring-focus: 0 0 0 3px var(--color-cream), 0 0 0 5px var(--color-gold);
+
+  --tap: 56px;              /* alvo de toque mínimo dos botões principais */
+  --header-h: 128px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --speed: 240ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* texto só para leitor de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

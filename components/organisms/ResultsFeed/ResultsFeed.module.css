@@ -1,0 +1,78 @@
+.page { min-height: 100svh; }
+.main { max-width: 935px; margin: 0 auto; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+
+.profile { display: flex; flex-direction: column; gap: 16px; padding: 12px var(--gutter) 20px; }
+.row { display: flex; align-items: center; gap: clamp(16px, 6vw, 40px); }
+
+/* foto de perfil com anel dourado, como nos stories */
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(84px, 24vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px var(--color-cream), 0 0 0 6px var(--color-gold);
+  margin: 6px;
+}
+.avatarImg { object-fit: cover; }
+
+.stats { display: flex; flex: 1; justify-content: space-around; gap: 12px; text-align: center; }
+.stats div { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
+.stats dd { display: inline-flex; align-items: center; gap: 4px; font-size: clamp(1.375rem, 6vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; }
+.stats dt { font-size: var(--text-sm); color: var(--color-muted); font-weight: 600; }
+.star { color: var(--color-gold); fill: var(--color-gold); }
+
+.bio { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-md); line-height: 1.45; color: var(--color-ink-soft); }
+.name { font-size: var(--text-lg); font-weight: 800; color: var(--color-ink); letter-spacing: -0.01em; }
+.place { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); font-weight: 700; color: var(--color-gold-deep); }
+
+.buttons { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 560px) { .buttons { grid-template-columns: 1fr 1fr; } }
+.igBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+.igBtn:active { transform: scale(0.98); }
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px var(--gutter);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  text-align: center;
+}
+
+/* grade do feed: 3 colunas, colada nas bordas no celular, como o Instagram */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+@media (min-width: 935px) { .grid { gap: 6px; padding: 0 var(--gutter); } .grid > * { border-radius: 6px; } }
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px var(--gutter) 0;
+  text-align: center;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.end > a { width: 100%; }
